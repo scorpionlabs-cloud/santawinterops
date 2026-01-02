@@ -1,0 +1,6 @@
+apiVersion: v2
+name: santas-winter-ops
+description: Santa's Winter Ops - Christmas browser game (static HTML5 Canvas)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

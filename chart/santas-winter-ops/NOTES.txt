@@ -1,0 +1,9 @@
+🎄 Santa's Winter Ops deployed!
+
+To access:
+
+* Service:
+  kubectl get svc {{ include "santas-winter-ops.fullname" . }} -n {{ .Release.Namespace }}
+
+* If ingress enabled:
+  kubectl get ingress {{ include "santas-winter-ops.fullname" . }} -n {{ .Release.Namespace }}

@@ -1,0 +1,60 @@
+image:
+  repository: ghcr.io/your-org/santas-winter-ops
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: santas-winter-ops.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  # - secretName: santas-winter-ops-tls
+  #   hosts:
+  #     - santas-winter-ops.local
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+podAnnotations: {}
+podLabels: {}
+
+securityContext:
+  enabled: true
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+# NGINX writes to /var/cache/nginx and /var/run by default.
+# We mount these as emptyDir to keep root filesystem read-only.
+nginx:
+  writablePaths:
+    - /var/cache/nginx
+    - /var/run
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
